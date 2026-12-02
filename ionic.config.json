@@ -1,0 +1,7 @@
+{
+  "name": "PokePedia",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

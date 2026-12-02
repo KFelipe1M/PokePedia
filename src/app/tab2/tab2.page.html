@@ -1,0 +1,50 @@
+
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>Outro Pokémon</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2>Pokepedia-Encontre outro</h2>
+
+  <ion-button
+    expand="block"
+    color="success"
+    (click)="buscarOutroPokemon()"
+    [disabled]="carregando">
+    Buscar Outro Pokémon
+  </ion-button>
+
+  <div
+    *ngIf="carregando"
+    class="ion-text-center ion-padding">
+    <ion-spinner></ion-spinner>
+    <p>Buscando outro Pokémon...</p>
+  </div>
+
+  <ion-card color="danger" *ngIf="erro">
+    <ion-card-content>
+      {{ erro }}
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="pokemon">
+    <img
+      *ngIf="pokemon.sprites.front_default"
+      [src]="pokemon.sprites.front_default"
+      [alt]="pokemon.name"
+      style="width: 140px; height: 140px; object-fit: contain; display: block; margin: 12px auto 0;" />
+
+    <ion-card-header>
+      <ion-card-title>{{ pokemon.name | titlecase }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Nome:</strong> {{ pokemon.name | titlecase }}</p>
+      <p><strong>Peso:</strong> {{ pesoKg }} kg</p>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
