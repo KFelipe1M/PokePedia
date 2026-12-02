@@ -85,6 +85,3 @@ src/
 ```
 
 ---
-
-**Projeto:** Pokémon Aleatório  
-**Finalidade:** atividade de revisão da segunda avaliação de Mobile.
